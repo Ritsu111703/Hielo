@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hielo — Clean Ice. Honest Price.</title>
+<style>
+  :root { --blue:#1747e6; --blue-dk:#0f34b0; --lime:#d4f05a; --ink:#0d1b4c; --bg:#f4f7ff; }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family: system-ui, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#fff; line-height:1.5; }
+  a { color:inherit; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 20px; }
+  .btn { display:inline-block; padding:14px 24px; border-radius:999px; font-weight:700; text-decoration:none; border:0; cursor:pointer; font-size:1rem; }
+  .btn-lime { background:var(--lime); color:var(--blue-dk); }
+  .btn-ghost { border:2px solid #fff; color:#fff; }
+  .btn:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid var(--lime); outline-offset:2px; }
+  h2 { font-size:clamp(1.6rem,3.5vw,2.3rem); line-height:1.15; margin-bottom:12px; }
+  section { padding:72px 0; }
+  .eyebrow { color:var(--blue); font-weight:800; letter-spacing:.08em; text-transform:uppercase; font-size:.8rem; }
+
+  /* nav */
+  nav { background:var(--blue); color:#fff; position:sticky; top:0; z-index:10; }
+  nav .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.5rem; text-decoration:none; }
+  .logo svg { width:34px; height:34px; }
+  nav ul { list-style:none; display:flex; gap:24px; padding:0; }
+  nav ul a { text-decoration:none; opacity:.9; }
+  @media (max-width:760px) { nav ul { display:none; } }
+
+  /* hero */
+  .hero { background:linear-gradient(135deg,var(--blue) 0%,var(--blue-dk) 100%); color:#fff; padding:88px 0 96px; position:relative; overflow:hidden; }
+  .hero .wrap { display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:center; }
+  .hero h1 { font-size:clamp(2.4rem,6vw,4rem); line-height:1.05; margin:12px 0 16px; }
+  .hero h1 span { color:var(--lime); }
+  .hero p { font-size:1.15rem; opacity:.9; max-width:34ch; margin-bottom:28px; }
+  .hero .ctas { display:flex; gap:12px; flex-wrap:wrap; }
+  .tag { display:inline-block; background:rgba(255,255,255,.15); padding:6px 14px; border-radius:999px; font-size:.85rem; }
+  .ice { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; transform:rotate(-8deg); }
+  .ice i { aspect-ratio:1/1.6; border-radius:40% / 25%; background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(200,220,255,.35)); box-shadow:inset 0 0 0 10px rgba(255,255,255,.25); }
+  .ice i:nth-child(odd) { transform:translateY(24px); }
+  @media (max-width:760px) { .hero .wrap { grid-template-columns:1fr; } .ice { display:none; } }
+
+  /* trust strip */
+  .trust { background:var(--lime); padding:20px 0; }
+  .trust .wrap { display:flex; flex-wrap:wrap; justify-content:space-around; gap:12px 28px; font-weight:700; color:var(--blue-dk); }
+
+  /* sizes */
+  .sizes { background:var(--bg); }
+  .grid { display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin-top:32px; }
+  .card { background:#fff; border-radius:20px; padding:28px; box-shadow:0 6px 24px rgba(23,71,230,.08); }
+  .size { text-align:center; }
+  .size b { display:block; font-size:2.8rem; color:var(--blue); line-height:1; }
+  .size small { display:block; margin:8px 0 14px; color:#4a5a8a; }
+  .size .price { font-weight:700; }
+  .size.best { box-shadow:0 0 0 3px var(--lime), 0 6px 24px rgba(23,71,230,.08); position:relative; }
+  .size.best::before { content:"Best for businesses"; position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:var(--lime); color:var(--blue-dk); font-size:.75rem; font-weight:800; padding:4px 12px; border-radius:999px; white-space:nowrap; }
+
+  /* uses */
+  .use { display:flex; gap:14px; align-items:flex-start; }
+  .use .ic { flex:none; width:48px; height:48px; border-radius:14px; background:var(--blue); color:var(--lime); display:grid; place-items:center; font-size:1.4rem; }
+
+  /* about */
+  .about { background:var(--blue); color:#fff; }
+  .about .eyebrow { color:var(--lime); }
+  .about .wrap { display:grid; grid-template-columns:1.3fr 1fr; gap:40px; }
+  .about p { opacity:.9; margin-bottom:12px; }
+  .mv { display:grid; gap:16px; }
+  .mv div { background:var(--lime); color:var(--blue-dk); border-radius:20px; padding:22px; }
+  .mv h3 { font-size:1.3rem; }
+  @media (max-width:760px) { .about .wrap { grid-template-columns:1fr; } }
+
+  /* order */
+  .order .wrap { display:grid; grid-template-columns:1fr 1.1fr; gap:40px; align-items:start; }
+  form { display:grid; gap:14px; }
+  label { font-weight:600; font-size:.9rem; display:grid; gap:6px; }
+  input, select, textarea { font:inherit; padding:12px 14px; border:2px solid #d5ddf5; border-radius:12px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .contact-list { list-style:none; padding:0; display:grid; gap:10px; margin-top:20px; }
+  @media (max-width:760px) { .order .wrap, .row { grid-template-columns:1fr; } }
+
+  /* join */
+  .join { background:var(--bg); }
+  .join .grid { margin-top:0; }
+
+  footer { background:var(--ink); color:#c9d3f5; padding:40px 0; font-size:.9rem; }
+  footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px; }
+</style>
+</head>
+<body>
+
+<!-- shortcut: logo is a hand-drawn SVG stand-in, swap for the real logo file before launch -->
+<svg width="0" height="0" style="position:absolute"><symbol id="mark" viewBox="0 0 40 40"><path fill="currentColor" d="M4 6h10v10l12-6v24H16V24L4 30z"/><path fill="currentColor" d="M28 6h8v24l-8 4z"/></symbol></svg>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#"><svg style="color:var(--lime)"><use href="#mark"/></svg>Hielo</a>
+    <ul>
+      <li><a href="#sizes">Ice &amp; Sizes</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#join">Dealers</a></li>
+      <li><a href="#order">Order</a></li>
+    </ul>
+    <a class="btn btn-lime" href="tel:09175544356" style="padding:10px 18px">Tawag na po!</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">🧊 Purified tube ice · Pasay City</span>
+      <h1>Clean Ice.<br><span>Honest Price.</span></h1>
+      <p>Food-grade tube ice for homes, restaurants and events. Made pure for every Filipino.</p>
+      <div class="ctas">
+        <a class="btn btn-lime" href="#order">Order ice</a>
+        <a class="btn btn-ghost" href="tel:09175544356">Call 0917 554 4356</a>
+      </div>
+    </div>
+    <div class="ice" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</header>
+
+<div class="trust">
+  <div class="wrap">
+    <span>✔ FDA LTO certified</span>
+    <span>✔ Regular water testing</span>
+    <span>✔ Filtered &amp; sanitized</span>
+    <span>✔ Safe for food &amp; drinks</span>
+    <span>✔ Delivery or pickup</span>
+  </div>
+</div>
+
+<section class="sizes" id="sizes">
+  <div class="wrap">
+    <p class="eyebrow">Available sizes</p>
+    <h2>Pick the bag that fits your needs</h2>
+    <p>All bags are purified tube ice, sealed and handled properly from our plant to you. Prices depend on your area — call us or send an order and we’ll quote you.</p>
+    <div class="grid">
+      <div class="card size"><b>2kg</b><small>Home &amp; small gatherings</small><a class="price" href="tel:09175544356">Call for price</a></div>
+      <div class="card size"><b>5kg</b><small>Parties &amp; sari-sari stores</small><a class="price" href="tel:09175544356">Call for price</a></div>
+      <div class="card size best"><b>35kg</b><small>Restaurants &amp; cafés</small><a class="price" href="tel:09175544356">Call for price</a></div>
+      <div class="card size"><b>50kg</b><small>Dealers &amp; big events</small><a class="price" href="tel:09175544356">Call for price</a></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Perfect for</p>
+    <h2>Trusted by local businesses every day</h2>
+    <div class="grid">
+      <div class="use"><span class="ic">🏠</span><div><h3>Homes</h3><p>Clean ice for everyday drinks and handaan.</p></div></div>
+      <div class="use"><span class="ic">🍽</span><div><h3>Restaurants</h3><p>Consistent supply so you never run out at rush hour.</p></div></div>
+      <div class="use"><span class="ic">🥤</span><div><h3>Drinks &amp; events</h3><p>Crystal-clear ice for milk tea, coffee and parties.</p></div></div>
+      <div class="use"><span class="ic">🛺</span><div><h3>Ice dealers</h3><p>Wholesale pickup in Pasay City for resellers.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">About us</p>
+      <h2>Something as simple as ice should never be complicated.</h2>
+      <p>Hielo is a proudly Filipino-owned ice manufacturer. Inspired by the Spanish word for “ice”, our name reflects our commitment to purity, simplicity and service.</p>
+      <p>We invest in modern filtration and strict sanitation so every tube of Hielo is not only crystal clear, but safe — for households, food businesses and communities across the country.</p>
+    </div>
+    <div class="mv">
+      <div><h3>Mission</h3><p>To deliver clean ice through honest pricing, making Hielo pure for every Filipino.</p></div>
+      <div><h3>Vision</h3><p>To be the nation’s most trusted ice manufacturer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="order">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Order now</p>
+      <h2>Stay stocked with clean ice</h2>
+      <p>Send your order and we’ll text or call you with the price for your area to confirm. Open daily for delivery and pickup.</p>
+      <ul class="contact-list">
+        <li>📞 <a href="tel:09175544356">0917 554 4356</a> · <a href="tel:09176573322">0917 657 3322</a></li>
+        <li>✉️ <a href="mailto:sales@hielo.co">sales@hielo.co</a></li>
+        <li>📍 Unit 1B Achievers Warehouse Complex, C-5 Extension Road, Brgy. 201, Pasay City</li>
+      </ul>
+    </div>
+    <div class="card">
+      <!-- FormSubmit emails each order to sales@hielo.co; the very first order sends an activation email there that must be clicked once -->
+      <form action="https://formsubmit.co/sales@hielo.co" method="POST">
+        <input type="hidden" name="_subject" value="New ice order from the website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="row">
+          <label>Name <input name="Name" required autocomplete="name"></label>
+          <label>Mobile number <input name="Mobile" type="tel" required autocomplete="tel" pattern="[0-9+ ]{10,15}" placeholder="09XX XXX XXXX"></label>
+        </div>
+        <div class="row">
+          <label>Bag size
+            <select name="Bag size" required><option>2kg</option><option>5kg</option><option selected>35kg</option><option>50kg</option></select>
+          </label>
+          <label>How many bags <input name="Bags" type="number" min="1" max="500" value="1" required></label>
+        </div>
+        <div class="row">
+          <label>Delivery or pickup
+            <select name="Delivery or pickup"><option>Delivery</option><option>Pickup (Pasay)</option></select>
+          </label>
+          <label>When <input name="When" type="datetime-local"></label>
+        </div>
+        <div class="row">
+          <label>Area (city &amp; barangay) <input name="Area" required placeholder="e.g. Pasay, Brgy. 201"></label>
+          <span></span>
+        </div>
+        <label>Address / notes <textarea name="Address / notes" rows="3"></textarea></label>
+        <button class="btn btn-lime" style="background:var(--blue);color:#fff">Send order</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div class="wrap">
+    <div class="grid">
+      <div class="card">
+        <p class="eyebrow">Calling all ice dealers</p>
+        <h2>Resell Hielo in your area</h2>
+        <p>Wholesale pickup in Pasay City. Call or text <a href="tel:09175544356">0917 554 4356</a> — tawag na po!</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">We’re hiring · Apply na po</p>
+        <h2>Join our frost force</h2>
+        <p>Sales associate · Admin assistant · Plant supervisor · Production crew. Send your CV to <a href="mailto:sales@hielo.co">sales@hielo.co</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#" style="color:#fff"><svg style="color:var(--lime)"><use href="#mark"/></svg>Hielo</a>
+    <span>Clean Ice. Honest Price. · Pasay City, Philippines</span>
+    <span>© 2026 Hielo Corporation</span>
+  </div>
+</footer>
+
+</body>
+</html>
